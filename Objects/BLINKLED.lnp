@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\QUES3.obj" 
+TO ".\Objects\BLINKLED" 
+PRINT(".\Listings\BLINKLED.m51")

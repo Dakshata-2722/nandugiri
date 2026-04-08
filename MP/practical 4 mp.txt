@@ -1,0 +1,292 @@
+alert box)
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(title: 'Flutter: Alert',
+      home: MyHomePage(),
+    debugShowCheckedModeBanner: false,);
+  }
+}
+
+class MyHomePage extends StatelessWidget {
+  MyHomePage({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        title: Text(
+          'Alert                                       29/07/2025',
+          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+        ),
+        centerTitle: true,
+        backgroundColor: Colors.blueAccent,
+      ),
+      body: Column(
+        children: <Widget> [
+          SizedBox(height: 15,),
+          Text("Kaivalya",
+            style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
+          ),
+          Center( child:
+            Padding(
+              padding: EdgeInsets.all(25),
+              child: ElevatedButton(
+                child: Text('Show Alert'),
+                onPressed: () {
+                  showAlertDialog(context);
+                },
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+void showAlertDialog(BuildContext context) {
+  Widget ok = TextButton(
+    onPressed: () {
+      Navigator.of(context).pop();
+    },
+    child: const Text('Ok'),
+  );
+
+  AlertDialog alert = AlertDialog(
+    actions: [ok],
+    title: Text('Sample Alert'),
+    content: Text('This is first alert message'),
+  );
+
+  showDialog(
+    context: context,
+    builder: (BuildContext context) {
+      return alert;
+    },
+  );
+}
+
+test page)
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Route Example',
+      home: FirstPage(),
+    );
+  }
+}
+
+class FirstPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.blueAccent,
+        title: Text('Internal Exam             23/07/2025'),
+      ),
+      body: Column(
+        children: <Widget>[
+          SizedBox(height: 20),
+          TextField(
+            decoration: InputDecoration(
+              border: UnderlineInputBorder(),
+              labelText: ' Name',
+              hintText: ' Enter your name',
+              prefixIcon: Icon(Icons.person, color: Colors.blue, size: 35),
+            ),
+          ),
+          SizedBox(height: 20),
+          TextField(
+            decoration: InputDecoration(
+              border: UnderlineInputBorder(),
+              labelText: ' Roll no',
+              hintText: ' Enter your roll number',
+              prefixIcon: Icon(Icons.numbers, color: Colors.blue, size: 35),
+            ),
+          ),
+          SizedBox(height: 20),
+          TextField(
+            decoration: InputDecoration(
+              border: UnderlineInputBorder(),
+              labelText: ' Class',
+              hintText: ' Enter your class',
+              prefixIcon: Icon(Icons.school, color: Colors.blue, size: 35),
+            ),
+          ),
+          SizedBox(height: 400),
+          Center(
+            child: Container(
+              color: Colors.white,
+              height: 50,
+              width: 180,
+              margin: EdgeInsets.all(25),
+              child: ElevatedButton(
+                child: Text(
+                  "Next Page",
+                  style: TextStyle(fontSize: 20, color: Colors.black),
+                ),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => SecondPage()),
+                  );
+                },
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class SecondPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.blueAccent,
+        title: Text('Questions                   23/07/2025'),
+      ),
+      body: Column(
+        children: <Widget>[
+          SizedBox(height: 20),
+          TextField(
+            decoration: InputDecoration(
+              border: UnderlineInputBorder(),
+              labelText: ' Question 1: Fullform of DBMS?',
+              hintText: ' Answer:',
+              prefixIcon: Icon(
+                Icons.question_mark,
+                color: Colors.blue,
+                size: 35,
+              ),
+            ),
+          ),
+          SizedBox(height: 20),
+          TextField(
+            decoration: InputDecoration(
+              border: UnderlineInputBorder(),
+              labelText: ' Question 2: Fullform of MPMC?',
+              hintText: ' Answer:',
+              prefixIcon: Icon(
+                Icons.question_mark,
+                color: Colors.blue,
+                size: 35,
+              ),
+            ),
+          ),
+          SizedBox(height: 20),
+          TextField(
+            decoration: InputDecoration(
+              border: UnderlineInputBorder(),
+              labelText: ' Question 3: What  is Array?',
+              hintText: ' Answer:',
+              prefixIcon: Icon(
+                Icons.question_mark,
+                color: Colors.blue,
+                size: 35,
+              ),
+            ),
+          ),
+          SizedBox(height: 20),
+          TextField(
+            decoration: InputDecoration(
+              border: UnderlineInputBorder(),
+              labelText: ' Question 4: What  is Functions?',
+              hintText: ' Answer:',
+              prefixIcon: Icon(
+                Icons.question_mark,
+                color: Colors.blue,
+                size: 35,
+              ),
+            ),
+          ),
+          SizedBox(height: 20),
+          TextField(
+            decoration: InputDecoration(
+              border: UnderlineInputBorder(),
+              labelText: ' Question 5: What  is flutter?',
+              hintText: ' Answer:',
+              prefixIcon: Icon(
+                Icons.question_mark,
+                color: Colors.blue,
+                size: 35,
+              ),
+            ),
+          ),
+          SizedBox(height: 380),
+          Center(
+            child: ElevatedButton(
+              child: Text('Submit'),
+              onPressed: () {
+                showAlertDialog(context);
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+void showAlertDialog(BuildContext context) {
+  Widget back = TextButton(
+    onPressed: () {
+      Navigator.of(context).pop();
+    },
+    child: const Text('Back'),
+  );
+
+  Widget fin = TextButton(
+    onPressed: () {
+      Navigator.of(context).pop();
+    },
+    child: const Text('Final'),
+  );
+
+  AlertDialog alert = AlertDialog(
+    actions: [back, fin],
+    title: Text('Data Submitted'),
+    content: Text('This is first alert message'),
+  );
+
+  AlertDialog alert1 = AlertDialog(
+    actions: [back, fin],
+    title: Text('THANK YOU'),
+    content: Text('This is second alert message'),
+  );
+
+  showDialog(
+    context: context,
+    builder: (BuildContext context) {
+      return alert1;
+    },
+  );
+
+  showDialog(
+    context: context,
+    builder: (BuildContext context) {
+      return alert;
+    },
+  );
+}

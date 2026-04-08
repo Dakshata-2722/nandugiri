@@ -1,0 +1,157 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        backgroundColor: Colors.grey,
+        appBar: AppBar(
+          centerTitle: true,
+          backgroundColor: Colors.lightBlueAccent,
+          title: Text("Flutter CheckButton 12/08/25"),
+        ),
+        body: checkbutton(),
+      ),
+    );
+  }
+}
+
+class checkbutton extends StatefulWidget {
+  State createState() => CheckButtonState();
+}
+
+class CheckButtonState extends State<checkbutton> {
+  bool first = false;
+  bool second = false;
+  bool third = false;
+  bool fourth = false;
+  bool fifth = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Column(
+        children: <Widget>[
+          Text(
+            "Kaivalya",
+            style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900),
+            textAlign: TextAlign.center,
+          ),
+          Card(
+            elevation: 20,
+            color: Colors.white,
+            shadowColor: Colors.red,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(1),
+            ),
+            child: Container(
+              width: 451,
+              height: 550,
+              padding: EdgeInsets.all(15),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.all(15),
+                    child: Text(
+                      "SPORTS LISTVIEW",
+                      style: TextStyle(
+                        fontSize: 30,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ),
+                  CheckboxListTile(
+                    value: this.first,
+                    title: Text(
+                      "  Football",
+                      style: TextStyle(
+                        fontSize: 25,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                    secondary: Icon(Icons.sports_soccer),
+                    onChanged: (bool? value) {
+                      setState(() {
+                        this.first = value ?? false;
+                      });
+                    },
+                  ),
+                  CheckboxListTile(
+                    value: this.second,
+                    title: Text(
+                      "  Cricket",
+                      style: TextStyle(
+                        fontSize: 25,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                    secondary: Icon(Icons.sports_cricket),
+                    onChanged: (bool? value) {
+                      setState(() {
+                        this.second = value ?? false;
+                      });
+                    },
+                  ),
+                  CheckboxListTile(
+                    value: this.third,
+                    title: Text(
+                      "  Hockey",
+                      style: TextStyle(
+                        fontSize: 25,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                    secondary: Icon(Icons.sports_hockey),
+                    onChanged: (bool? value) {
+                      setState(() {
+                        this.third = value ?? false;
+                      });
+                    },
+                  ),
+                  CheckboxListTile(
+                    value: this.fourth,
+                    title: Text(
+                      "  Kabaddi",
+                      style: TextStyle(
+                        fontSize: 25,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                    secondary: Icon(Icons.sports_kabaddi),
+                    onChanged: (bool? value) {
+                      setState(() {
+                        this.fourth = value ?? false;
+                      });
+                    },
+                  ),
+                  CheckboxListTile(
+                    value: this.fifth,
+                    title: Text(
+                      "  Tennis",
+                      style: TextStyle(
+                        fontSize: 25,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                    secondary: Icon(Icons.sports_tennis),
+                    onChanged: (bool? value) {
+                      setState(() {
+                        this.fifth = value ?? false;
+                      });
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

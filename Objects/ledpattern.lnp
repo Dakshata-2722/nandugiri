@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\QUES4.obj" 
+TO ".\Objects\ledpattern" 
+PRINT(".\Listings\ledpattern.m51")

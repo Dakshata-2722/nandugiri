@@ -1,0 +1,230 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Veesho',
+      color: Colors.amberAccent,
+      home: FirstPage(),
+    );
+  }
+}
+
+class FirstPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.purple,
+        title: Text('Veesho',style: TextStyle(color: Colors.amber, fontWeight: FontWeight.bold),),
+        centerTitle: true,
+      ),
+      body: Column(
+        children: <Widget>[
+          SizedBox(height: 20),
+          Row(
+            children: <Widget>[
+              SizedBox(width: 10,),
+              Icon(Icons.person),
+              SizedBox(width: 10),
+              Container(
+                child: Text('Hello \n +919082004029'),
+              ),
+              SizedBox(width: 195,),
+              Icon(Icons.star_border_outlined),
+              SizedBox(width: 20,),
+              Icon(Icons.shopping_cart_outlined)
+            ],
+          ),
+          SizedBox(height: 20,),
+          Column(
+            children: [
+              TextField(
+                decoration: InputDecoration(
+                border: OutlineInputBorder(),
+                labelText: 'Search by Keyword or Product ID',
+                hintText: ' Answer:',
+                prefixIcon: Icon(
+                  Icons.search,
+                  color: Colors.grey,
+                  size: 25,
+                ),
+                suffixIcon: Icon(
+                  Icons.mic,
+                  color: Colors.grey,
+                  size: 25,
+                ),
+              ),
+              ),
+            ],
+          ),
+          SizedBox(height: 20,),
+          Row(
+            children: <Widget> [
+              SizedBox(width: 10,),
+              Icon(Icons.delivery_dining),
+              SizedBox(width: 10),
+              Container(
+                child: Text('7 Days\nEasy Returns'),
+              ),
+              SizedBox(width: 50),
+              Icon(Icons.attach_money_outlined),
+              SizedBox(width: 10),
+              Container(
+                child: Text('Cash on\nDelivery'),
+              ),
+              SizedBox(width: 70),
+              Icon(Icons.shopping_bag),
+              SizedBox(width: 10),
+              Container(
+                child: Text('Lowest\nPrice'),
+              ),
+            ],
+          ),
+
+          SizedBox(height: 400),
+          Center(
+            child: Container(
+              color: Colors.white,
+              height: 50,
+              width: 180,
+              margin: EdgeInsets.all(25),
+              child: ElevatedButton(
+                child: Text(
+                  "Next",
+                  style: TextStyle(fontSize: 20, color: Colors.black),
+                ),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => SecondPage()),
+                  );
+                },
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class SecondPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.blueAccent,
+        title: Text('Questions                   23/07/2025'),
+      ),
+      body: Column(
+        children: <Widget>[
+          SizedBox(height: 20),
+          TextField(
+            decoration: InputDecoration(
+              border: UnderlineInputBorder(),
+              labelText: ' Question 1: Fullform of DBMS?',
+              hintText: ' Answer:',
+              prefixIcon: Icon(
+                Icons.question_mark,
+                color: Colors.blue,
+                size: 35,
+              ),
+            ),
+          ),
+          SizedBox(height: 20),
+          TextField(
+            decoration: InputDecoration(
+              border: UnderlineInputBorder(),
+              labelText: ' Question 2: Fullform of MPMC?',
+              hintText: ' Answer:',
+              prefixIcon: Icon(
+                Icons.question_mark,
+                color: Colors.blue,
+                size: 35,
+              ),
+            ),
+          ),
+          SizedBox(height: 20),
+          TextField(
+            decoration: InputDecoration(
+              border: UnderlineInputBorder(),
+              labelText: ' Question 3: What  is Array?',
+              hintText: ' Answer:',
+              prefixIcon: Icon(
+                Icons.question_mark,
+                color: Colors.blue,
+                size: 35,
+              ),
+            ),
+          ),
+          SizedBox(height: 20),
+          TextField(
+            decoration: InputDecoration(
+              border: UnderlineInputBorder(),
+              labelText: ' Question 4: What  is Functions?',
+              hintText: ' Answer:',
+              prefixIcon: Icon(
+                Icons.question_mark,
+                color: Colors.blue,
+                size: 35,
+              ),
+            ),
+          ),
+          SizedBox(height: 20),
+          TextField(
+            decoration: InputDecoration(
+              border: UnderlineInputBorder(),
+              labelText: ' Question 5: What  is flutter?',
+              hintText: ' Answer:',
+              prefixIcon: Icon(
+                Icons.question_mark,
+                color: Colors.blue,
+                size: 35,
+              ),
+            ),
+          ),
+          SizedBox(height: 380),
+          Center(
+            child: ElevatedButton(
+              child: Text('Submit'),
+              onPressed: () {
+                showAlertDialog(context);
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+void showAlertDialog(BuildContext context) {
+  AlertDialog alert = AlertDialog(
+    actions: [
+      TextButton(onPressed: () {
+        Navigator.of(context).pop();
+      }, child: Text('Review')),
+      TextButton(onPressed: () {
+        Navigator.of(context).pop();
+      }, child: Text('Final Submit')
+      ),
+    ],
+    title: Text('Thank You'),
+    content: Text('Do you want to review the question or submit?'),
+  );
+
+  showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return alert;
+      }
+  );
+}

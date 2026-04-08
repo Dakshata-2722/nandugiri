@@ -1,0 +1,37 @@
+C51 COMPILER V9.60.7.0   QUES3                                                             10/15/2025 07:07:19 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE QUES3
+OBJECT MODULE PLACED IN .\Objects\QUES3.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE QUES3.C OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\QUE
+                    -S3.lst) TABS(2) OBJECT(.\Objects\QUES3.obj)
+
+line level    source
+
+   1          #include <reg51.h>
+   2          void timer0_ISR(void) interrupt 1{
+   3   1        P1=~P1;
+   4   1        TF0=0;
+   5   1      }
+   6          void main(){
+   7   1        TMOD=0X01;
+   8   1        TH0=0XFC;
+   9   1        TL0=0X66;
+  10   1        IE=0X82;
+  11   1        TR0=1;
+  12   1        while(1);
+  13   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     22    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

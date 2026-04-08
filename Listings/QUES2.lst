@@ -1,0 +1,38 @@
+C51 COMPILER V9.60.7.0   QUES2                                                             10/15/2025 06:37:28 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE QUES2
+OBJECT MODULE PLACED IN .\Objects\QUES2.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE QUES2.C OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\QUE
+                    -S2.lst) TABS(2) OBJECT(.\Objects\QUES2.obj)
+
+line level    source
+
+   1          #include <reg51.h>
+   2           void delay(){
+   3   1         unsigned int i;
+   4   1         for(i=0;i<30000;i++);
+   5   1       }
+   6           void main(){
+   7   1         unsigned char count=0;
+   8   1         while(1){
+   9   2           P1=count;
+  10   2           count++;
+  11   2           delay();
+  12   2         }
+  13   1       }
+  14           
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     25    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

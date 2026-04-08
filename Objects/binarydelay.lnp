@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\QUES2.obj" 
+TO ".\Objects\binarydelay" 
+PRINT(".\Listings\binarydelay.m51")

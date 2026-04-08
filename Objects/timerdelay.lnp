@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\QUES1.obj" 
+TO ".\Objects\timerdelay" 
+PRINT(".\Listings\timerdelay.m51")

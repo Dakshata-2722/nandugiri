@@ -1,0 +1,149 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Calculator',
+      home: MyHomePage(),
+      debugShowCheckedModeBanner: false,
+    );
+  }
+}
+
+class MyHomePage extends StatelessWidget {
+  const MyHomePage({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Calculator',
+      home: Scaffold(
+        backgroundColor: Colors.lightBlueAccent,
+        appBar: AppBar(
+          title: Text('Calculator'),
+          centerTitle: true,
+          backgroundColor: Colors.amber,
+        ),
+        body: Calculator(),
+      ),
+      debugShowMaterialGrid: false,
+    );
+  }
+}
+
+class Calculator extends StatefulWidget {
+  State createState() => CalculatorState();
+}
+
+class CalculatorState extends State<Calculator> {
+  String answer = 'Your answer is: ';
+  var firstnum = TextEditingController();
+  var secondnum = TextEditingController();
+  Widget build(BuildContext context) {
+    return Center(
+      child: Card(
+        child: Container(
+          height: 300,
+          width: 400,
+          margin: EdgeInsets.all(20),
+          child: Column(
+            children: <Widget>[
+              TextField(
+                controller: firstnum,
+                decoration: InputDecoration(
+                  labelText: 'First Number',
+                  hintText: 'Enter your Number',
+                ),
+              ),
+              SizedBox(height: 10),
+              TextField(
+                controller: secondnum,
+                decoration: InputDecoration(
+                  labelText: 'Second Number',
+                  hintText: 'Enter your Number',
+                ),
+              ),
+              SizedBox(height: 10),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  ElevatedButton(
+                    onPressed: () {
+                      calculation("+");
+                    },
+                    child: Text("+", style: TextStyle(fontSize: 30)),
+                  ),
+                  SizedBox(width: 10),
+                  ElevatedButton(
+                    onPressed: () {
+                      calculation("-");
+                    },
+                    child: Text("-", style: TextStyle(fontSize: 30)),
+                  ),
+                  SizedBox(width: 10),
+                  ElevatedButton(
+                    onPressed: () {
+                      calculation("*");
+                    },
+                    child: Text("*", style: TextStyle(fontSize: 30)),
+                  ),
+                  SizedBox(width: 10),
+                  ElevatedButton(
+                    onPressed: () {
+                      calculation("/");
+                    },
+                    child: Text("/", style: TextStyle(fontSize: 30)),
+                  ),
+                  SizedBox(width: 10),
+                ],
+              ),
+              Container(
+                margin: EdgeInsets.only(top: 30),
+                child: Text(answer, style: TextStyle(fontSize: 30)),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void calculation(String value) {
+    double valueOne = double.parse(firstnum.text.toString());
+    double valueTwo = double.parse(secondnum.text.toString());
+    switch (value) {
+      case "+":
+        double value = valueOne + valueTwo;
+        setState(() {
+          answer = "Your Answer : " + value.toString();
+        });
+        break;
+      case "-":
+        double value = valueOne - valueTwo;
+        setState(() {
+          answer = "Your Answer : " + value.toString();
+        });
+        break;
+      case "*":
+        double value = valueOne * valueTwo;
+        setState(() {
+          answer = "Your Answer : " + value.toString();
+        });
+        break;
+      case "/":
+        double value = valueOne / valueTwo;
+        setState(() {
+          answer = "Your Answer : " + value.toString();
+        });
+        break;
+      default:
+    }
+  }
+}

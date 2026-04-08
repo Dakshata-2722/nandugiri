@@ -1,0 +1,78 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MaterialApp(
+    home:Scaffold(
+        appBar:AppBar(
+            title:Text("Flutter Widget:Text & TextStyle",
+                style:TextStyle(fontSize:45,
+                    color:Colors.pink,
+                    fontWeight: FontWeight.w900,
+                    fontStyle: FontStyle.italic,
+                    letterSpacing:8,
+                    wordSpacing: 20,
+                    backgroundColor: Colors.white)),centerTitle: true
+        ),
+        body:Text(
+          "Name:Kaivalya\n Class:SYIT\n Rollno:16",
+          style:TextStyle(
+              fontSize:35,
+              color:Colors.white,
+              fontWeight: FontWeight.w700,
+              fontStyle: FontStyle.italic,
+              letterSpacing:8,
+              wordSpacing: 20,
+              backgroundColor: Colors.black,
+              shadows:[
+                Shadow(color: Colors.white70,
+                    offset: Offset(2,1),
+                    blurRadius:10)
+              ]
+          ),
+        )
+    ),
+  )
+  );
+}
+
+
+
+QUES2
+
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MaterialApp(
+      home:Scaffold(
+        appBar:AppBar(
+            title:Text("container",
+                style:TextStyle(fontSize:45,
+                    color:Colors.pink,
+                    fontWeight: FontWeight.w900,
+                    fontStyle: FontStyle.italic,
+                    letterSpacing:8,
+                    wordSpacing: 20,
+                    backgroundColor: Colors.white)),centerTitle: true
+        ),
+        body: Container(
+          child: Text("Hello SYIT\n Kaivalya Gavaskar",
+              style: TextStyle(fontSize: 30,
+                  color: Colors.white)),
+          color: Colors.black,
+          padding: EdgeInsets.all(35),
+          margin: EdgeInsets.all(20),
+          height: 350,
+          width: 350,
+        ),
+      )
+  )
+  );
+}
+
+
+
+
+QUES3
+
+
